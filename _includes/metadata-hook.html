@@ -1,0 +1,103 @@
+<!-- Chirpy leaves this include empty as an extension point in <head>. -->
+<!-- The theme's viewport says user-scalable=no, which stops anyone zooming in
+     on a phone. Rewritten here, before first paint, rather than forking head.html.
+     Zooming in, not out: the open menu pushes the page 260px to the right, and
+     a browser free to zoom out to fit that grows the sidebar with it, taking
+     the theme and language buttons out from under the finger that tapped them.
+     The pause button in the sidebar (site.js) is remembered, and has to be known
+     before heat.js starts or the field moves before it stops. -->
+<script>
+  document.querySelector('meta[name="viewport"]').content = "width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover";
+  try {
+    if (localStorage.getItem("motion") === "paused") document.documentElement.classList.add("motion-paused");
+  } catch (e) {}
+</script>
+{%- comment -%} The site's two faces: the grotesk for every word, the typewriter for data.
+  The theme still declares Lato and Source Sans Pro, but nothing uses them, so
+  their files are never downloaded. {%- endcomment %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Courier+Prime&display=swap">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- for pair in site.data.translations %}
+  {%- if pair[0] == page.url or pair[1] == page.url %}
+<link rel="alternate" hreflang="en" href="{{ pair[0] | absolute_url }}">
+<link rel="alternate" hreflang="fr" href="{{ pair[1] | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ pair[0] | absolute_url }}">
+  {%- endif %}
+{%- endfor %}
+{%- if page.url == "/" or page.url == "/fr/" %}
+{%- comment -%}
+  Who the site is about, for search engines and agents. The theme only says it
+  is a website, and the facts here are the ones every profile elsewhere should
+  agree with.
+{%- endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ page.lang | default: site.lang | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ "/#person" | absolute_url | jsonify }},
+    "name": "Théo Taburet",
+    "alternateName": ["Theo Taburet", "Théo TABURET"],
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ site.avatar | absolute_url | jsonify }},
+    "description": {{ page.description | default: site.description | jsonify }},
+    "jobTitle": "Data Scientist",
+    "worksFor": { "@type": "Organization", "name": "Ezako", "url": "https://www.ezako.com/" },
+    "workLocation": {
+      "@type": "Place",
+      "address": { "@type": "PostalAddress", "addressLocality": "Antibes", "addressCountry": "FR" }
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "École Centrale de Lille" },
+      { "@type": "CollegeOrUniversity", "name": "Cranfield University" },
+      { "@type": "CollegeOrUniversity", "name": "ESTIA" }
+    ],
+    "knowsAbout": ["Deep learning", "Object detection", "Anomaly detection", "Embedded machine learning", "Computer vision", "Image forensics", "Steganography"],
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+}
+</script>
+{%- endif %}
+{%- if page.ns %}
+{%- comment -%}
+  The natural steganography article: D3 draws its figures, GSAP and its
+  ScrollTrigger plugin move them as the text scrolls. Pinned, with their
+  hashes, and on that page only. Deferred and module scripts run in the order
+  they are written, so the libraries are there before article.js.
+{%- endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/ns.css' | relative_url }}">
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+<script type="module" src="{{ '/assets/js/ns/article.js' | relative_url }}"></script>
+{%- comment -%}
+  The paper the article explains, so that engines tie the two together and to
+  the person on the home page.
+{%- endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/10.1109/TIFS.2020.3007354",
+  "headline": "Natural Steganography in JPEG Domain With a Linear Development Pipeline",
+  "author": [
+    { "@type": "Person", "@id": {{ "/#person" | absolute_url | jsonify }}, "name": "Théo Taburet" },
+    { "@type": "Person", "name": "Patrick Bas" },
+    { "@type": "Person", "name": "Wadih Sawaya" },
+    { "@type": "Person", "name": "Jessica Fridrich" }
+  ],
+  "datePublished": "2020",
+  "isPartOf": { "@type": "Periodical", "name": "IEEE Transactions on Information Forensics and Security" },
+  "sameAs": ["https://hal.science/hal-02910206", "https://arxiv.org/abs/2001.02653"],
+  "subjectOf": { "@type": "BlogPosting", "url": {{ page.url | absolute_url | jsonify }} }
+}
+</script>
+{%- endif %}
+<script defer src="{{ '/assets/js/lang-switch.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/heat.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>

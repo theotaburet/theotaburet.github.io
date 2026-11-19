@@ -1,0 +1,629 @@
+---
+---
+// The natural steganography article, laid out after distill.pub: a column of
+// text, figures free to run wider than it, and a margin to its right for
+// asides and captions. Built on the site's .wide-page (full width, no side
+// panel), so no layout leaves the theme. This file loads on that page only,
+// which is why it may style .content directly.
+
+// What is written inside a figure is data: numbers, axes, keys.
+[data-fig] svg {
+  font-family: var(--typewriter);
+}
+
+.content {
+  // What the figures draw with, and the terms in the text that name what is
+  // in them, so a theme switch is a repaint. Riso inks, not the site's one
+  // ink: the figures need hues that mean things (a sign, a colour channel).
+  --ns-a: var(--riso-blue);
+  --ns-b: var(--riso-pink);
+  --ns-c: var(--riso-green);
+  --ns-d: var(--riso-orange);
+  --ns-blue: #2f6db5;
+  --ns-hot: var(--riso-federal);
+  // The Bayer filters are literal colours of light, so they keep theirs.
+  --ns-cfa-r: var(--riso-red);
+  --ns-cfa-g: var(--riso-green);
+  --ns-cfa-b: var(--riso-blue);
+  --ns-ink: var(--heading-color);
+  --ns-muted: var(--text-muted-color);
+  --ns-paper: var(--main-bg);
+  --ns-rule: var(--main-border-color);
+
+  display: grid;
+  grid-template-columns:
+    [screen-start] minmax(0, 1fr)
+    [page-start body-start] minmax(0, 46rem)
+    [body-end gutter-start] minmax(0, 17rem)
+    [gutter-end page-end] minmax(0, 1fr)
+    [screen-end];
+  // Not dense: in the default packing an item for the margin, coming after
+  // one in the text column, takes the same row, beside the paragraph it
+  // comments on. Dense would send it up to the first free margin cell.
+  // Each starts at the top of its row, so the two line up.
+  align-items: start;
+  counter-reset: ns-fig;
+
+  // A long equation scrolls in its own box on a phone, not the page.
+  mjx-container[display='true'] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+  }
+
+  > * {
+    grid-column: body;
+  }
+
+  > .l-page {
+    grid-column: page;
+  }
+
+  > .l-screen {
+    grid-column: screen;
+  }
+
+  > .l-gutter {
+    grid-column: gutter;
+    padding-left: 2rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-muted-color);
+  }
+}
+
+// Narrower, the margin is too thin to read: one column, and an aside
+// follows the paragraph it comments on.
+@media (max-width: 1199.98px) {
+  .content {
+    grid-template-columns: [screen-start page-start body-start gutter-start] minmax(0, 1fr) [screen-end page-end body-end gutter-end];
+
+    > .l-gutter {
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--main-border-color);
+    }
+  }
+}
+
+// The image in the front matter is the preview a shared link shows. The theme
+// also puts it above the article, which opens on a figure of its own.
+div:has(> .preview-img) {
+  display: none;
+}
+
+// Who wrote it and what it explains, between two rules, as on Distill.
+.ns-byline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem 2rem;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--main-border-color);
+  font-size: 0.85rem;
+
+  p {
+    margin: 0;
+  }
+
+  .ns-label {
+    margin-bottom: 0.25rem;
+    font-family: var(--typewriter);
+    font-size: 0.8rem;
+    color: var(--text-muted-color);
+  }
+}
+
+// Figures are numbered as they come: "Figure 1." in ink, then a grey caption.
+.content figcaption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-muted-color);
+
+  &::before {
+    counter-increment: ns-fig;
+    content: 'Figure ' counter(ns-fig) '. ';
+    font-weight: 600;
+    color: var(--heading-color);
+  }
+}
+
+// A pinned figure: it stays at the top of the screen, under the top bar,
+// while the steps of text that drive it scroll past underneath. The step
+// being read is at full strength, the others faded, but only once the figure
+// is live: if it never comes, every word stays readable.
+.ns-scrolly {
+  margin: 1rem 0 3rem;
+}
+
+.ns-fig {
+  position: sticky;
+  // Under the theme's title bar, which stays at the top of a post below
+  // 1200px and is 3rem high; flush with the top of the screen above that.
+  top: 3rem;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  // On a phone the figure never takes the screen from the text.
+  max-height: 60vh;
+  margin: 0;
+  padding: 0.5rem 0;
+  background-color: var(--main-bg);
+
+  figcaption {
+    // Three lines at most while pinned on a narrow screen; the steps say the rest.
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+// Wide enough, the steps run beside the figure instead of under it, as on
+// Distill and The Pudding, and the figure gets the height of the screen,
+// caption and all.
+@media (min-width: 1200px) {
+  .ns-scrolly {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .ns-fig {
+    top: 0;
+    max-height: 100vh;
+
+    figcaption {
+      display: block;
+    }
+  }
+
+  .ns-canvas svg {
+    max-height: calc(100vh - 14rem);
+  }
+
+  .ns-steps {
+    max-width: none;
+    padding: 25vh 0 15vh;
+  }
+
+  .ns-step {
+    min-height: 70vh;
+  }
+}
+
+.ns-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    // What the rest of a pinned figure takes on a phone: two lines of
+    // controls, the strip of steps, two lines of caption, gaps and padding.
+    max-height: calc(60vh - 10rem);
+  }
+}
+
+.ns-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.8rem;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  input[type='range'] {
+    width: 6.5rem;
+  }
+
+  output {
+    min-width: 2.2em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ns-steps {
+  max-width: 46rem;
+}
+
+.ns-step {
+  // Long enough to hold the figure on one state while it is read.
+  min-height: 55vh;
+  padding: 1rem 0;
+
+  &:last-child {
+    min-height: 30vh;
+  }
+}
+
+.ns-scrolly.is-live .ns-step {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+
+  &.is-active {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-scrolly.is-live .ns-step {
+    transition: none;
+  }
+}
+
+.ns-fallback {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted-color);
+}
+
+// The figures' buttons (Left, Right, Draw again, Copy…) are Bootstrap's grey
+// outline, whose text fell to 3.7:1 in the dark theme. They take the site's
+// quiet pill instead: a hairline, the text's own colour, and a ring in ink
+// when a toggle is on.
+.content .btn-outline-secondary {
+  min-height: 2.3rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  transition: border-color 0.15s;
+
+  &:hover,
+  &:active {
+    border-color: var(--text-muted-color);
+    background: none;
+    color: var(--text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--heading-color);
+    box-shadow: inset 0 0 0 1px var(--heading-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content .btn-outline-secondary {
+    transition: none;
+  }
+}
+
+// The strip of steps: small round buttons, the current one filled.
+.ns-stepper {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+
+  button {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 1px solid var(--ns-rule);
+    border-radius: 50%;
+    background: none;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: var(--ns-muted);
+
+    &[aria-current='step'] {
+      border-color: var(--ns-ink);
+      background-color: var(--ns-ink);
+      color: var(--ns-paper);
+    }
+  }
+}
+
+// A figure in the flow of the text, as on Distill: wider than the text when
+// it is l-page, its caption under it. It keeps what it draws (and a loupe
+// near its edge) to its own box.
+.ns-inline {
+  margin: 1.5rem 0 2.5rem;
+  padding: 0.75rem 0;
+  overflow: hidden;
+  background-color: var(--main-bg);
+
+  figcaption {
+    max-width: 46rem;
+    margin-top: 0.75rem;
+  }
+}
+
+// A picture the loupe can be laid on.
+.ns-view {
+  position: relative;
+  touch-action: none; // a finger on it moves the lens, not the page
+  border-radius: 2px;
+  outline-offset: 3px;
+
+  img,
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+}
+
+// Σ with its blocks named above and to the left of it: room for the names.
+.cov-mat {
+  padding: 1.1rem 0 0 1.7rem;
+
+  svg {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.7rem;
+    z-index: 1;
+    width: calc(100% - 1.7rem);
+    height: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    pointer-events: none;
+  }
+}
+
+.ns-view-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--text-muted-color);
+}
+
+.ns-lens {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid var(--ns-ink);
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-color: var(--ns-paper);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+.ns-lens-value {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  padding: 0 0.3rem;
+  border-radius: 2px;
+  background-color: var(--ns-paper);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--ns-ink);
+  transform: translateX(-50%);
+}
+
+// The opening figure: a question, the crops side by side, the answer.
+.ns-question {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.ns-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  // Its full share of a centred column, or auto-fit sees no room for a second.
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+
+  &.is-wide {
+    max-width: 46rem;
+  }
+
+  &.is-four {
+    max-width: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  }
+}
+
+.ns-choices {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.ns-verdict {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+// A term in the text that names something in a figure: underlined in its
+// colour; hovered or focused, the figure lights the thing up.
+.ns-key {
+  text-decoration: underline dotted 2px var(--ns-hot);
+  text-underline-offset: 3px;
+  cursor: help;
+
+  &[data-key='L1'] {
+    text-decoration-color: var(--ns-a);
+  }
+
+  &[data-key='L2'] {
+    text-decoration-color: var(--ns-b);
+  }
+
+  &[data-key='L3'] {
+    text-decoration-color: var(--ns-c);
+  }
+
+  &[data-key='L4'] {
+    text-decoration-color: var(--ns-d);
+  }
+}
+
+.is-key {
+  outline: 2px solid var(--ns-ink);
+  outline-offset: 1px;
+}
+
+// A citation, [n], and the bubble that opens on it or on a note
+// (assets/js/ns/notes.js). The bubble hangs off the body, outside .content,
+// so it reads the theme's own colours.
+.ns-cite {
+  font-size: 0.85em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ns-note {
+  position: absolute;
+  z-index: 1080;
+  max-width: min(24rem, calc(100vw - 16px));
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 6px;
+  background-color: var(--main-bg);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-color);
+
+  p {
+    margin: 0;
+  }
+}
+
+// The appendix, as on Distill: set apart by a rule across the page, its
+// lines no longer than the text's, smaller and quieter.
+.ns-appendix {
+  margin-top: 1.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--main-border-color);
+  font-size: 0.9rem;
+
+  > * {
+    max-width: 46rem;
+  }
+
+  h2 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .ns-refs li {
+    margin-bottom: 0.35rem;
+  }
+
+  // Scrolled to from a citation: the entry says it is the one.
+  .ns-refs li:target {
+    outline: 2px solid var(--ns-hot);
+    outline-offset: 2px;
+  }
+
+  pre {
+    margin: 0 0 0.5rem;
+    padding: 0.75rem;
+    overflow-x: auto;
+    border: 1px solid var(--ns-rule);
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+}
+
+// The notes kramdown gathers at the very end, under the appendix.
+.content > .footnotes {
+  font-size: 0.9rem;
+
+  &::before {
+    content: "Notes";
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--heading-color);
+  }
+}
+
+// The opening figure's payload as text, scrolling past; hovered or focused,
+// it stops. Held still, it is a box the reader scrolls.
+.ns-payload-wrap {
+  max-width: 34rem;
+  margin: 0.75rem auto 0;
+}
+
+.ns-payload {
+  height: 9rem;
+  overflow: hidden;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ns-rule);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: var(--ns-ink);
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.ns-payload-text {
+  animation: ns-payload var(--ns-payload-time, 60s) linear infinite;
+}
+
+.ns-payload:hover .ns-payload-text,
+.ns-payload:focus .ns-payload-text {
+  animation-play-state: paused;
+}
+
+@keyframes ns-payload {
+  to {
+    transform: translateY(var(--ns-payload-shift, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-payload {
+    overflow-y: auto;
+    mask-image: none;
+  }
+
+  .ns-payload-text {
+    animation: none;
+  }
+}
+
+.motion-paused .ns-payload {
+  overflow-y: auto;
+  mask-image: none;
+}
+
+.motion-paused .ns-payload-text {
+  animation: none;
+}

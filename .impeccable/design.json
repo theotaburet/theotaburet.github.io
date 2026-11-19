@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-16T12:36:49+00:00",
+  "title": "Design System: Théo Taburet",
+  "extensions": {
+    "colorMeta": {
+      "accent-vermilion": {
+        "role": "primary",
+        "displayName": "Accent Vermilion",
+        "canonical": "#c4321a",
+        "tonalRamp": [
+          "#1e0100",
+          "#490902",
+          "#791909",
+          "#b31d01",
+          "#db4931",
+          "#fe765d",
+          "#fdb4a5",
+          "#ffe9e4"
+        ]
+      },
+      "accent-vermilion-dark": {
+        "role": "primary",
+        "displayName": "Accent Vermilion (dark theme)",
+        "canonical": "#ff7a5c",
+        "tonalRamp": [
+          "#1c0200",
+          "#480b00",
+          "#781b04",
+          "#ac2c0c",
+          "#d45336",
+          "#fc775a",
+          "#fcb5a4",
+          "#ffe9e4"
+        ]
+      },
+      "chip-ink": {
+        "role": "primary",
+        "displayName": "Chip Ink",
+        "canonical": "#8f2512",
+        "tonalRamp": [
+          "#1e0100",
+          "#490902",
+          "#791907",
+          "#a33925",
+          "#ca5c47",
+          "#f28069",
+          "#fdb5a5",
+          "#ffe9e4"
+        ]
+      },
+      "chip-ink-dark": {
+        "role": "primary",
+        "displayName": "Chip Ink (dark theme)",
+        "canonical": "#ffb0a0",
+        "tonalRamp": [
+          "#1e0100",
+          "#490902",
+          "#6c2b1f",
+          "#904b3e",
+          "#b46c5e",
+          "#da8e7f",
+          "#fdb4a5",
+          "#fee9e5"
+        ]
+      },
+      "chip-wash": {
+        "role": "primary",
+        "displayName": "Chip Wash",
+        "canonical": "rgb(196 50 26 / 6%)"
+      },
+      "lattice-a-sky": {
+        "role": "tertiary",
+        "displayName": "Lattice A Sky",
+        "canonical": "#a0d8ef",
+        "tonalRamp": [
+          "#000d14",
+          "#032a36",
+          "#0e495c",
+          "#33697d",
+          "#558ba0",
+          "#77aec4",
+          "#9bd3ea",
+          "#daf3fe"
+        ]
+      },
+      "lattice-b-amber": {
+        "role": "secondary",
+        "displayName": "Lattice B Amber",
+        "canonical": "#f8b862",
+        "tonalRamp": [
+          "#140800",
+          "#352001",
+          "#5b3a06",
+          "#835710",
+          "#b0740b",
+          "#d5973f",
+          "#fcbb65",
+          "#feebd5"
+        ]
+      },
+      "lattice-c-moss": {
+        "role": "tertiary",
+        "displayName": "Lattice C Moss",
+        "canonical": "#8db255",
+        "tonalRamp": [
+          "#070e00",
+          "#1c2b02",
+          "#344a08",
+          "#4e6d13",
+          "#6d9032",
+          "#8fb457",
+          "#b2d97b",
+          "#d9fea7"
+        ]
+      },
+      "lattice-d-vermilion": {
+        "role": "tertiary",
+        "displayName": "Lattice D Vermilion",
+        "canonical": "#d3381c",
+        "tonalRamp": [
+          "#1d0100",
+          "#480b03",
+          "#7c1401",
+          "#b02306",
+          "#df4429",
+          "#fb785f",
+          "#fbb5a6",
+          "#fee9e4"
+        ]
+      },
+      "plum": {
+        "role": "tertiary",
+        "displayName": "Plum",
+        "canonical": "#884898",
+        "tonalRamp": [
+          "#17001d",
+          "#3c0548",
+          "#60206f",
+          "#824292",
+          "#a664b6",
+          "#ca87dc",
+          "#edaefe",
+          "#fae7fe"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#faf7f4",
+        "tonalRamp": [
+          "#0d0b09",
+          "#272522",
+          "#44413f",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cbc8c6",
+          "#f1eeeb"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#f2efec",
+        "tonalRamp": [
+          "#0d0b09",
+          "#272522",
+          "#44413f",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cbc8c6",
+          "#f1eeeb"
+        ]
+      },
+      "sidebar-rule": {
+        "role": "neutral",
+        "displayName": "Sidebar Rule",
+        "canonical": "#efeae5",
+        "tonalRamp": [
+          "#0e0b08",
+          "#282421",
+          "#45413d",
+          "#65605c",
+          "#86817d",
+          "#a9a49f",
+          "#cdc8c3",
+          "#f2ede8"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#34343c",
+        "tonalRamp": [
+          "#0a0a11",
+          "#24242c",
+          "#414149",
+          "#606069",
+          "#81818b",
+          "#a4a4ae",
+          "#c8c8d2",
+          "#ededf8"
+        ]
+      },
+      "heading-ink": {
+        "role": "neutral",
+        "displayName": "Heading Ink",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#757575",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "pointer-ink": {
+        "role": "neutral",
+        "displayName": "Pointer Ink",
+        "canonical": "#282220",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2a2421",
+          "#47403e",
+          "#675f5d",
+          "#88807e",
+          "#aba3a0",
+          "#cfc7c4",
+          "#f5ecea"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Paper Line",
+        "canonical": "rgb(40 34 32 / 7%)"
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#1b1b1e",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828286",
+          "#a4a4a9",
+          "#c9c9cd",
+          "#eeeef2"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#1e1e1e",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-sidebar": {
+        "role": "neutral",
+        "displayName": "Night Sidebar",
+        "canonical": "#1f1c1b",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#272423",
+          "#444140",
+          "#64605f",
+          "#858180",
+          "#a8a4a3",
+          "#ccc8c7",
+          "#f2edec"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#2c2d2d",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#414242",
+          "#606161",
+          "#818282",
+          "#a4a5a5",
+          "#c8c9c9",
+          "#edefef"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#afb0b1",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#edeef0"
+        ]
+      },
+      "night-heading-ink": {
+        "role": "neutral",
+        "displayName": "Night Heading Ink",
+        "canonical": "#cccccc",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#868686",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-sidebar-muted": {
+        "role": "neutral",
+        "displayName": "Night Sidebar Muted",
+        "canonical": "#9a9a9a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-pointer-ink": {
+        "role": "neutral",
+        "displayName": "Night Pointer Ink",
+        "canonical": "#f7f3ef",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272422",
+          "#44413e",
+          "#64615d",
+          "#85827e",
+          "#a8a4a1",
+          "#ccc8c4",
+          "#f2eeea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The masthead h1 on wide pages, uppercase, one per page."
+      },
+      "strapline": {
+        "displayName": "Strapline",
+        "purpose": "The eyebrow beside the display, uppercase, justified on wide screens."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3s in running text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose, 46rem measure."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Deploy links, panel row names, control labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small uppercase tracked labels (mood labels)."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Live numeric values, tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pointer-halo",
+        "value": "0 0 0 1px var(--cursor-halo)",
+        "purpose": "A hairline of the ground under the custom pointer, so it survives photographs."
+      },
+      {
+        "name": "chosen-ring",
+        "value": "inset 0 0 0 1px var(--heading-color)",
+        "purpose": "Doubles the outline of a chosen pill."
+      },
+      {
+        "name": "card-lift (provisional)",
+        "value": "0 6px 20px rgb(40 34 32 / 10%)",
+        "purpose": "Allowed but not yet built: hover/focus lift on interactive cards and panels only. Removed under reduced motion."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal",
+        "value": "opacity .55s ease, transform .55s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Scroll reveal, 14px rise. Never leaves content hidden if the script fails."
+      },
+      {
+        "name": "focus-pull",
+        "value": "transform .45s ease, filter .35s ease",
+        "purpose": "Card media pulling from blur(6px) scale(1.15) into focus."
+      },
+      {
+        "name": "state",
+        "value": ".15s–.2s ease",
+        "purpose": "Colour and border changes on hover."
+      },
+      {
+        "name": "panel-slide",
+        "value": "transform .2s, opacity .2s (8%)",
+        "purpose": "Tool panel root/topic views sliding past each other."
+      },
+      {
+        "name": "decode",
+        "value": "1150ms, 6px blocks, 16% noise lead",
+        "purpose": "The masthead headline decoding left to right."
+      },
+      {
+        "name": "jump",
+        "value": ".62s cubic-bezier(0.3, 1.5, 0.5, 1)",
+        "purpose": "A pixel face hopping."
+      },
+      {
+        "name": "theme-crossfade",
+        "value": ".3s view transition",
+        "purpose": "Light/dark switch."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "photo-1col",
+        "value": "34rem"
+      },
+      {
+        "name": "photo-2col",
+        "value": "56rem"
+      },
+      {
+        "name": "theme-two-column",
+        "value": "850px"
+      },
+      {
+        "name": "lede-two-column",
+        "value": "62rem"
+      },
+      {
+        "name": "article-margin",
+        "value": "1200px"
+      },
+      {
+        "name": "halftone-side-panel",
+        "value": "1250px"
+      },
+      {
+        "name": "sidebar-large",
+        "value": "1650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Commit Button",
+      "kind": "button",
+      "refersTo": "button-commit",
+      "description": "The one filled button on a view: Next, Save. Heading ink, never vermilion.",
+      "html": "<button class=\"ds-btn-commit\">Next</button>",
+      "css": ".ds-btn-commit{min-height:2.3rem;padding:0 1.1rem;border:1px solid var(--heading-color, #2a2a2a);border-radius:999px;background:var(--heading-color, #2a2a2a);color:var(--card-bg, #fff);font:600 0.9rem 'Source Sans Pro',sans-serif;cursor:pointer}.ds-btn-commit:hover{opacity:.88}.ds-btn-commit:focus-visible{outline:2px solid var(--link-color, #c4321a);outline-offset:-2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Previous and other non-committing actions: a hairline pill.",
+      "html": "<button class=\"ds-btn-quiet\">Previous</button>",
+      "css": ".ds-btn-quiet{min-height:2.3rem;padding:0 1.1rem;border:1px solid var(--main-border-color, #f2efec);border-radius:999px;background:none;color:var(--text-color, #34343c);font:400 0.9rem 'Source Sans Pro',sans-serif;cursor:pointer;transition:border-color .15s}.ds-btn-quiet:hover{border-color:var(--text-muted-color, #757575)}.ds-btn-quiet:focus-visible{outline:2px solid var(--link-color, #c4321a);outline-offset:-2px}"
+    },
+    {
+      "name": "Choice Pills",
+      "kind": "chip",
+      "refersTo": "choice-pill",
+      "description": "A radio group as outlined pills; the chosen one ringed in heading ink, with a swatch of what it is.",
+      "html": "<div class=\"ds-choices\" role=\"radiogroup\" aria-label=\"Ink set\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-ink\" checked><span class=\"ds-sw\" style=\"background:#f2f2f5\"><i style=\"background:#00adf0\"></i><i style=\"background:#ed0d8c\"></i><i style=\"background:#ffed0d\"></i></span>CMYK</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-ink\"><span class=\"ds-sw\"><i style=\"background:#ff48b0\"></i><i style=\"background:#0078bf\"></i></span>Fluo pink, blue</label></div>",
+      "css": ".ds-choices{display:flex;flex-wrap:wrap;gap:.45rem;font:400 .9rem 'Source Sans Pro',sans-serif;color:var(--text-color, #34343c)}.ds-choice{position:relative;display:inline-flex;align-items:center;gap:.45rem;min-height:2.3rem;padding:0 .85rem 0 .45rem;border:1px solid var(--main-border-color, #f2efec);border-radius:999px;cursor:pointer;transition:border-color .15s}.ds-choice:hover{border-color:var(--text-muted-color, #757575)}.ds-choice:has(:checked){border-color:var(--heading-color, #2a2a2a);box-shadow:inset 0 0 0 1px var(--heading-color, #2a2a2a)}.ds-choice:has(:focus-visible){outline:2px solid var(--link-color, #c4321a);outline-offset:-2px}.ds-choice input{position:absolute;width:1px;height:1px;opacity:0}.ds-sw{display:inline-flex;padding:2px;border-radius:999px;background:#f7f0e1;isolation:isolate}.ds-sw i{width:.8rem;height:.8rem;border-radius:50%;mix-blend-mode:multiply}.ds-sw i+i{margin-left:-.3rem}"
+    },
+    {
+      "name": "Stack Chips",
+      "kind": "chip",
+      "refersTo": "stack-chip",
+      "description": "The technology under a project. Accent at low strength, never interactive.",
+      "html": "<p class=\"ds-stack\"><span>Rust</span><span>WebAssembly</span><span>Web Audio</span></p>",
+      "css": ".ds-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}.ds-stack>span{padding:.34rem .62rem;border:1px solid var(--chip-border, rgb(196 50 26 / 18%));border-radius:999px;background:var(--chip-bg, rgb(196 50 26 / 6%));color:var(--chip-text, #8f2512);font:400 .78rem/1 'Source Sans Pro',sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Deploy Links",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "A project's live links: vermilion at 600, a muted environment word after each.",
+      "html": "<div class=\"ds-deploys\"><span><a href=\"#\">diapason.fm</a> <em>production</em></span><span><a href=\"#\">diapason.studio</a> <em>staging</em></span></div>",
+      "css": ".ds-deploys{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font:400 .9rem 'Source Sans Pro',sans-serif}.ds-deploys span{display:inline-flex;align-items:baseline;gap:.35rem}.ds-deploys a{color:var(--link-color, #c4321a);font-weight:600;text-decoration:none}.ds-deploys a:hover{text-decoration:underline}.ds-deploys a:focus-visible{outline:2px solid var(--link-color, #c4321a);outline-offset:2px}.ds-deploys em{color:var(--text-muted-color, #757575);font-size:.82rem;font-style:normal}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card-media",
+      "description": "Media blurred at rest that pulls into focus on hover or focus; the title link covers the card.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card__media\"><div style=\"background:linear-gradient(135deg,#a0d8ef,#8db255 45%,#f8b862 70%,#d3381c)\"></div></div><h2><a href=\"#\">diapason</a></h2><p>Your own radio, broadcast from a phone and played in sync on every speaker around you.</p></div>",
+      "css": ".ds-card{position:relative;display:flex;flex-direction:column;max-width:18rem;font-family:'Source Sans Pro',sans-serif}.ds-card__media{overflow:hidden;border-radius:2px;aspect-ratio:4/3}.ds-card__media>*{width:100%;height:100%;filter:blur(6px);transform:scale(1.15);transition:transform .45s ease,filter .35s ease}.ds-card:hover .ds-card__media>*,.ds-card:has(:focus-visible) .ds-card__media>*{filter:none;transform:scale(1)}.ds-card h2{margin:.85rem 0 .35rem;font:400 1.12rem Lato,sans-serif;color:var(--heading-color, #2a2a2a);transition:color .2s}.ds-card:hover h2{color:var(--link-color, #c4321a)}.ds-card h2 a{color:inherit;text-decoration:none}.ds-card h2 a::after{content:'';position:absolute;inset:0}.ds-card p{margin:0;color:var(--text-muted-color, #757575);font-size:.88rem;line-height:1.5}@media (prefers-reduced-motion:reduce){.ds-card__media>*{transition:none;transform:none}}"
+    },
+    {
+      "name": "Tool Panel",
+      "kind": "custom",
+      "refersTo": "tool-panel",
+      "description": "The halftone panel root: a row a topic, its current value, a chevron; the export row washed with the accent.",
+      "html": "<div class=\"ds-panel\"><button><b>Inks</b><span>CMYK</span></button><button><b>Screen</b><span>320 dots, 50 % disorder</span></button><button class=\"ds-export\"><b>Export</b><span>MP4, 6 s</span></button></div>",
+      "css": ".ds-panel{display:grid;width:19rem;overflow:hidden;border:1px solid var(--main-border-color, #f2efec);border-radius:10px;background:var(--card-bg, #fff);font:400 .9rem 'Source Sans Pro',sans-serif;color:var(--text-color, #34343c)}.ds-panel button{display:grid;grid-template-columns:6.5rem minmax(0,1fr) auto;align-items:center;gap:.6rem;min-height:2.9rem;padding:.45rem 1rem;border:0;border-bottom:1px solid var(--main-border-color, #f2efec);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-panel button:last-child{border-bottom:0}.ds-panel button:hover{background:var(--highlight-bg-color, #faf7f4)}.ds-panel button:focus-visible{outline:2px solid var(--link-color, #c4321a);outline-offset:-2px}.ds-panel b{font-weight:600}.ds-panel span{overflow:hidden;color:var(--text-muted-color, #757575);font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}.ds-panel button::after{content:'';width:.42em;height:.42em;border:solid var(--text-muted-color, #757575);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.ds-panel .ds-export{background:var(--chip-bg, rgb(196 50 26 / 6%))}.ds-panel .ds-export b{color:var(--link-color, #c4321a)}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Chirpy sidebar entries on one left inset; the active one vermilion on a 7% wash.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Photos</a></nav>",
+      "css": ".ds-nav{display:grid;gap:.2rem;width:15rem;padding:1rem 1.5rem;background:var(--sidebar-bg, #faf7f4);font:600 1rem 'Source Sans Pro',sans-serif;letter-spacing:.05em;text-transform:uppercase}.ds-nav a{padding:.6rem 1rem;border-radius:10px;color:#545454;text-decoration:none;font-size:.8rem}.ds-nav a:hover{background:var(--sidebar-hover-bg, rgb(196 50 26 / 7%));color:var(--sidebar-active-color, #c4321a)}.ds-nav a[aria-current]{background:var(--sidebar-hover-bg, rgb(196 50 26 / 7%));color:var(--sidebar-active-color, #c4321a)}.ds-nav a:focus-visible{outline:2px solid var(--link-color, #c4321a);outline-offset:-2px}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "custom",
+      "description": "Uppercase Lato slab beside a justified strapline across a hairline rule.",
+      "html": "<header class=\"ds-lede\"><h1>I teach machines to notice what's off.</h1><div><p class=\"ds-eyebrow\">Théo Taburet · data science · Antibes</p><p>I build models that find the one thing worth looking at.</p></div></header>",
+      "css": ".ds-lede{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1.5rem 4rem;padding-bottom:2rem;border-bottom:1px solid var(--main-border-color, #f2efec);font-family:'Source Sans Pro',sans-serif;color:var(--text-color, #34343c)}.ds-lede h1{margin:0;font:400 clamp(2.2rem,5vw,4.1rem)/.92 Lato,sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:var(--heading-color, #2a2a2a)}.ds-lede>div{padding-left:4rem;margin-left:-2rem;border-left:1px solid var(--main-border-color, #f2efec)}.ds-eyebrow{margin:0 0 1.5rem;font-size:clamp(.9rem,1.15vw,1.25rem);line-height:1.18;letter-spacing:-.01em;text-transform:uppercase;text-align:justify}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal in the Noise",
+    "overview": "**Creative North Star: \"Signal in the Noise\"**\n\nThe site is built the way its owner's work is built: something worth noticing is pulled out of noise. Every page sits on graph paper with a live heat field under it. The field drifts as clouds beneath the masthead, trails the pointer, points it towards links and headings, and goes off as a ring when the page is pressed. The masthead headline is not set; it decodes out of 6px blocks, left to right, the way a payload does. The accent is lattice D, the vermilion of the one embedding lattice that depends on every other, taken straight from the steganography figure.\n\nAbove the field, everything is quiet. Text is set on plain paper, controls are hairline outlines and pills, and depth comes from the field showing through frosted chrome, never from shadows at rest. The noise is the atmosphere, and the content is the signal: the page should always look like the readable thing that has just come out of the static.",
+    "keyCharacteristics": [
+      "Graph paper at a 10px pitch behind every page, with a heat field drawn in the five lattice colours on the same grid.",
+      "One accent, vermilion, for where to go. Heading ink for what commits.",
+      "Uppercase Lato display at 0.92 leading, set beside a strapline across a hairline rule.",
+      "Flat paper surfaces, a frosted sidebar and top bar over the field, and blur rather than fade for anything out of focus.",
+      "Motion that tells the story (decode, heat, rolling wheel), always pausable and still under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Vermilion Points, Ink Commits Rule",
+        "body": "Vermilion marks where to go: links, the active place, the next destination. Heading ink marks what commits: the filled Next or Save button, and the ring round a chosen option. A button is never filled with vermilion.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lattice Is Temperature Rule",
+        "body": "The five figure colours appear only where something is drawn on the grid, and in heat order. They never become UI colours, category tags or decoration. The one exception is a key to a figure: a term in the text that names a lattice may be underlined in that lattice's colour, as the article does. Anything written on a lattice colour takes the ink that reads on it: dark (`#1b1b1e`) on A, B and C, white on D only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Both Themes Rule",
+        "body": "Every colour is defined for light and dark, through the same `:root[data-bs-theme]` selectors as the theme plus the `prefers-color-scheme` fallback, and passes WCAG AA in both.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slab Rule",
+        "body": "The display is uppercase Lato 400 at 0.92 line-height, and nowhere else. A second display-size line on a page breaks the masthead's authority.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Prose never runs wider than 46rem, whatever the grid around it does.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weights Rule",
+        "body": "Chirpy loads Lato at 300 and 400 only, so every Lato heading is 400. Emphasis in a heading comes from size or case, never from a bold the browser would have to fake.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Edge Rule",
+        "body": "Every page's text starts at the same x at every width. A layout that re-centres or adds a gutter breaks this.",
+        "section": "layout"
+      },
+      {
+        "name": "The Grid Pitch Rule",
+        "body": "Anything drawn in blocks (the field, the pixel faces, the footer's falling blocks) lands on the 10px graph-paper pitch with a 1px gap, so it sits in the paper's own squares.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lift Is a Response Rule",
+        "body": "A shadow is only ever an answer to the reader: a card or panel lifting under the pointer or focus, or an overlay opened over the page. Text, chrome and panels at rest stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Blur Not Fade Rule",
+        "body": "To push a picture back, blur it (3px on the photo wall, 6px plus a 1.15 scale on card media). Text cannot be read blurred, so text that steps back fades instead: the article's inactive steps sit at 35% once their figure is live. Disabled controls fade to 0.6.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every new colour from the lattice (A Sky, B Amber, C Moss, D Vermilion, Plum past D) or the warmed neutrals, and keep Lattice B Amber as the only secondary.",
+      "Do keep vermilion for where to go and Heading Ink for what commits (the Vermilion Points, Ink Commits Rule).",
+      "Do give controls a Hairline outline and a pill shape, and reserve fills for the one button that commits.",
+      "Do keep prose at a 46rem measure on every page, wide or not.",
+      "Do open every tab page with the masthead: the uppercase slab, the strapline beside it, the rule under it. The article is the one page without it, since it opens with its own distill.pub-style title and byline.",
+      "Do define each colour in both themes through the theme's own `data-bs-theme` selectors and the `prefers-color-scheme` fallback, and check AA (the accent is 5.5:1 light, 6.7:1 dark).",
+      "Do snap anything drawn in blocks to the 10px graph-paper pitch with a 1px gap.",
+      "Do mark hover-read figures `data-quiet` so the field stays out from under them.",
+      "Do blur rather than fade to push a picture back.",
+      "Do give every animation a still state under `prefers-reduced-motion` and under the pause button, and never hide readable text while waiting for a script."
+    ],
+    "donts": [
+      "Don't build the generic developer portfolio: no dark hero, no gradient text, no glassy cards, no glowing buttons.",
+      "Don't fill a button with vermilion.",
+      "Don't shadow text, chrome or panels at rest. A lift answers hover or focus, on interactive cards and panels only.",
+      "Don't use the lattice colours as UI colours, category tags or decoration away from the grid.",
+      "Don't round photographs or card media past 2px.",
+      "Don't use a flag to stand for a language.",
+      "Don't set a second display-size line on a page, or Lato at a weight that isn't loaded."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "apple color emoji",
+        "createdAt": "2026-10-16T12:35:03.021Z",
+        "reason": "Claude: emoji fallback stack on .emo spans only, not a text typeface"
+      }
+    ]
+  }
+}
