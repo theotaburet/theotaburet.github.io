@@ -25,21 +25,21 @@ PDF: [English]({{ '/assets/pdf/CV_TABURET_Theo_English.pdf' | relative_url }}) �
 
 <div class="cv-main" markdown="1">
 
-## Experience
+## Professional experience
 
-### Data Scientist <span class="when">Current</span>
+### Data Scientist <span class="when">2025–</span>
 
 **[Ezako](https://www.ezako.com/)**, Antibes
 
-- YOLO and RF-DETR detectors on underwater sound
-- MEMS anomalies: quantised 1D CNNs on STM32
+- Underwater sound detection (YOLO, RF-DETR)
+- Anomalies in MEMS time series: 1D convolutional neural networks (CNNs) in PyTorch, quantised and exported to STM32 with Aidge
 
-### Postdoc, Computer Vision <span class="when">2021–2023</span>
+### Postdoc, Computer Vision <span class="when">2021–2024</span>
 
 **[Université de La Rochelle, L3i](https://www.univ-larochelle.fr/)**, with Yooz
 
-- Document forgery: double JPEG, Siamese CNNs
-- Forged receipts dataset (ICDAR 2023), FastAPI
+- Document forgery detection: double JPEG compression traces, Siamese CNNs
+- Forged receipts dataset (ICDAR 2023)
 
 ### Teaching Assistant <span class="when">2022–2023</span>
 
@@ -55,17 +55,23 @@ Designed thermoforming moulds.
 
 ## Education
 
-### PhD, Applied Maths <span class="when">2017–2020</span>
+### PhD, Applied Mathematics <span class="when">2017–2020</span>
 
-**[École Centrale de Lille](https://www.centralelille.fr/)**, steganography
+**[École Centrale de Lille](https://www.centralelille.fr/)**
 
-### MSc, Signal and Image <span class="when">2016–2017</span>
+JPEG steganography: a model of sensor noise through RAW-to-JPEG development (IEEE TIFS).
+
+### Master of Science (MSc), Signal and Image <span class="when">2016–2017</span>
 
 **[Cranfield University](https://www.cranfield.ac.uk/)**, UK
 
 ### Engineering degree <span class="when">2014–2017</span>
 
 **[ESTIA](https://www.estia.fr/)**, Bidart
+
+## Publications
+
+IEEE TIFS, ICDAR 2023, ICPR 2022. [Full list]({{ '/publications/' | relative_url }})
 
 ## Volunteering
 
@@ -81,28 +87,32 @@ Bike treasure hunts with riddles, La Rochelle.
 ## Skills
 
 Machine learning
-: Deep learning, detection, segmentation
+: Deep learning, computer vision, detection, segmentation, anomalies, time series
 
 Embedded ML
-: Quantised 1D CNNs, STM32, MEMS
+: Quantisation, Aidge, STM32, MEMS
 
 Signal and image
-: Image forensics, steganalysis
+: Signal and image processing, sensor noise, JPEG/DCT, 3D Gaussian Splatting, image forensics, steganalysis
 
 Programming
-: Python, C/C++, SQL, JavaScript
+: Python, Rust, C/C++, SQL
 
 Libraries
-: PyTorch, OpenCV, scikit-learn, FastAPI
+: PyTorch, Aidge, OpenCV, scikit-learn
 
 Tooling
-: Git, Docker, CI/CD
+: Git, Docker, continuous integration (CI/CD)
 
 Languages
 : French (native), English (fluent)
 {: .cv-skills}
 
 ## Projects
+
+### GS <span class="when">2026–</span>
+
+3D Gaussian Splatting of places: WebXR/ARCore, COLMAP, WebGPU. Rust, WebAssembly.
 
 ### diapason <span class="when">2026–</span>
 

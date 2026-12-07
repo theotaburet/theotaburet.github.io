@@ -70,7 +70,7 @@ Freelance or consulting work was offered as a goal and not chosen.
   - diapason.fm (production) and diapason.studio (staging);
   - the Ravitools demo at `/Ravitools/` and its GitHub source;
   - the halftone and Boomerang on the Projects page.
-- Career: Ezako, current; postdoc at Université de La Rochelle (L3i, with Yooz), 2021–2023; PhD at École Centrale de Lille, 2017–2020.
+- Career: Ezako, since 2025; postdoc at Université de La Rochelle (L3i, with Yooz), 2021–2024; PhD at École Centrale de Lille, 2017–2020.
 - **None of these exist, so none may be invented:** testimonials, user or usage numbers for diapason or Ravitools, client lists, real photographs (until the owner adds them), the Ezako start year.
 
 ## Product Principles

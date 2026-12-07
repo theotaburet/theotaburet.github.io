@@ -16,7 +16,7 @@ description: >-
 
 Les articles de ma thèse à l'École Centrale de Lille (2017–2020), sur la
 stéganographie naturelle dans les images JPEG, et de mon post-doc à l'Université de
-La Rochelle (2021–2023), sur la détection de documents falsifiés. L'article publié
+La Rochelle (2021–2024), sur la détection de documents falsifiés. L'article publié
 dans IEEE TIFS a [une page explicative interactive]({{ '/posts/natural-steganography-jpeg/' | relative_url }})
 (en anglais).
 

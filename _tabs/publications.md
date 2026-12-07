@@ -13,7 +13,7 @@ description: >-
 <p class="eyebrow">Théo&nbsp;Taburet &middot; steganography&nbsp;and&nbsp;image&nbsp;forensics</p>
 
 Papers from my PhD at École Centrale de Lille (2017–2020), on natural steganography
-in JPEG images, and from my postdoc at Université de La Rochelle (2021–2023), on
+in JPEG images, and from my postdoc at Université de La Rochelle (2021–2024), on
 detecting forged documents. The IEEE TIFS paper has an
 [interactive explainer]({{ '/posts/natural-steganography-jpeg/' | relative_url }}).
 

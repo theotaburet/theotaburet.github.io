@@ -86,8 +86,7 @@ Machine learning
 ```
 
 - `### Title <span class="when">…</span>`: a dot on the thread, the dates in
-  pink on its left. The date column holds 9 characters (`2021–2023`,
-  `En poste`); anything longer runs off the left edge.
+  pink on its left. The date column holds 9 characters (`2021–2024`); anything longer runs off the left edge.
 - The line under the title is the place: bold name, then the town in grey.
 - Bullets become ticks on the thread; a plain paragraph has none.
 - In the right column, `### Title <span class="when">…</span>` puts the dates
@@ -109,7 +108,7 @@ open _site/assets/pdf/CV_TABURET_Theo_French.pdf _site/assets/pdf/CV_TABURET_The
 If a page spills onto a second sheet, shorten a line first. Failing that, in
 the `@media print` section of the stylesheet:
 
-- `font-size: 14.5px; /* one A4 page */` sets the size of all the CV's text;
+- `font-size: 12.5px; /* one A4 page */` sets the size of all the CV's text;
 - `.cv-print-photo` sets the photo (30mm);
 - `grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)` shares the width
   between the columns;

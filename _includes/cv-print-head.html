@@ -1,6 +1,6 @@
 {%- comment -%}
-  The icons say which profile each line is to the eye; the hidden name says it
-  to a screen reader and to software that reads the PDF as text.
+  Each profile's name is printed before it: software that reads the PDF as
+  text (an ATS) gets neither the icons nor hidden text.
   The top of the CV on paper, and so of the PDFs tools/cv-pdf.sh prints from
   /cv/ and /fr/cv/. Hidden on screen, where the sidebar already says all of it.
   lang="fr" for the French page.
@@ -21,7 +21,7 @@
   {%- if link contains "linkedin" %}{% assign icon = "fab fa-linkedin" %}{% assign name = "LinkedIn" %}{% endif -%}
   {%- if link contains "orcid" %}{% assign icon = "fab fa-orcid" %}{% assign name = "ORCID" %}{% endif -%}
   {%- if icon != "" %}
-<li><a href="{{ link }}"><span class="visually-hidden">{{ name }}: </span>{{ link | split: "/" | last }} <i class="{{ icon }}" aria-hidden="true"></i></a></li>
+<li><a href="{{ link }}">{{ name }}: {{ link | split: "/" | last }} <i class="{{ icon }}" aria-hidden="true"></i></a></li>
   {%- endif -%}
 {%- endfor %}
 </ul>

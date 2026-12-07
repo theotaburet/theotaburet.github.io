@@ -1849,7 +1849,7 @@ a.reversefootnote {
 
   /* The theme sets the size on :root, so this does too, twice to win. */
   :root:root {
-    font-size: 14.5px; /* one A4 page */
+    font-size: 12.5px; /* one A4 page */
   }
 
   /* The site's sheet: grey paper with its grain and the blueprint grid. */
@@ -2079,14 +2079,16 @@ a.reversefootnote {
       }
     }
 
-    /* Narrow: each skill's name runs into its list, a line saved per skill. */
+    /* Narrow: each skill's name runs into its list, a line saved per skill.
+       Inline, not floated: a PDF is written in paint order, and software
+       reading it as text (an ATS) would get every float before the lists. */
     .cv-side .cv-skills {
       display: block;
 
       dt {
-        float: left;
-        clear: left;
+        display: inline;
         margin-right: 0.35em;
+        white-space: nowrap;
 
         &::after {
           content: ':';
@@ -2094,8 +2096,15 @@ a.reversefootnote {
       }
 
       dd {
-        margin: 0 0 1.4mm;
+        display: inline;
+        margin: 0;
         overflow-wrap: normal; /* the theme's break-word cut "Forensique" in two */
+
+        &::after {
+          content: '';
+          display: block;
+          height: 1.4mm;
+        }
       }
     }
 
@@ -2144,8 +2153,9 @@ a.reversefootnote {
       font-weight: 400;
     }
 
-    /* Where: under the title, in grey, the place's name in the ink. */
-    h3 + p {
+    /* Where: under the title, in grey, the place's name in the ink. A where
+       is a link; a project without one goes straight to what it is. */
+    h3 + p:has(a) {
       margin-bottom: 1mm;
       color: var(--text-muted-color);
 
@@ -2171,20 +2181,27 @@ a.reversefootnote {
 
     /* The work on a thread, as in the owner's reference: the dates on its
        left, a dot of ink on it at each title, the rest on its right. A margin
-       would cut the line, so along it the spacing is padding. */
+       would cut the line, so along it the spacing is padding. Nothing here
+       is positioned: a PDF is written in paint order, positioned boxes last,
+       and software reading it as text (an ATS) would get the titles and the
+       points after everything else. Negative margins do the placing. */
     > .cv-main {
       $date: 0.85rem;
+      $date-width: 9 * 0.6 * $date; /* the longest date, nine typewriter characters */
+      $reach: calc(3.5mm + 3mm); /* from the text back over the thread to the date */
 
       > :not(h2) {
-        /* room for the longest date, nine typewriter characters of 0.6em */
-        margin: 0 0 0 calc(#{9 * 0.6 * $date} + 3mm);
+        margin: 0 0 0 calc(#{$date-width} + 3mm);
         padding-left: 3.5mm;
         border-left: 0.75pt solid var(--ink);
       }
 
       h3 {
-        position: relative;
         padding: 2.3mm 0 0.3mm 3.5mm;
+
+        > span {
+          column-gap: 0;
+        }
       }
 
       h2 + h3 {
@@ -2205,36 +2222,33 @@ a.reversefootnote {
       }
 
       /* Each point is a tick across the thread, as the titles are dots on it. */
-      li {
-        position: relative;
-
-        &::before {
-          content: '';
-          position: absolute;
-          top: calc(0.5lh - 0.375pt);
-          left: calc(-3.5mm - 0.375pt - 1mm);
-          width: 2mm;
-          height: 0.75pt;
-          background: var(--ink);
-        }
+      li::before {
+        content: '';
+        display: inline-block;
+        width: 2mm;
+        height: 0.75pt;
+        margin: 0 calc(2.5mm + 0.375pt) 0 calc(-4.5mm - 0.375pt);
+        vertical-align: middle;
+        background: var(--ink);
       }
 
+      /* First in the title's line, so the date is read with its title. */
       .when {
-        position: absolute;
-        right: calc(100% + 3mm);
+        order: -1;
+        width: $date-width;
+        margin: 0 $reach 0 calc(-1 * (#{$date-width} + #{$reach}));
         font-size: $date;
-        line-height: calc(1.08rem * 1.3); /* the title's line, so they share it */
+        text-align: right;
 
         &::after {
           content: '';
-          position: absolute;
-          top: 50%;
-          left: calc(100% + 3mm - 0.375pt);
+          display: inline-block;
           width: 1.8mm;
           height: 1.8mm;
+          margin: 0 calc(-3.9mm + 0.375pt) 0 calc(2.1mm - 0.375pt); /* on the thread, taking no room */
           border-radius: 50%;
+          vertical-align: middle;
           background: var(--ink);
-          transform: translate(-50%, -50%);
         }
       }
     }

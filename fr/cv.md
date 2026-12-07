@@ -26,27 +26,27 @@ PDF : [Français]({{ '/assets/pdf/CV_TABURET_Theo_French.pdf' | relative_url }})
 
 <div class="cv-main" markdown="1">
 
-## Expérience
+## Expérience professionnelle
 
-### Data scientist <span class="when">En poste</span>
+### Data scientist <span class="when">2025–</span>
 
 **[Ezako](https://www.ezako.com/)**, Antibes
 
-- YOLO et RF-DETR sur des sons sous-marins
-- Anomalies MEMS : CNN 1D quantifiés sur STM32
+- Détection de sons sous-marins (YOLO, RF-DETR)
+- Anomalies sur séries temporelles MEMS : réseaux de neurones convolutifs (CNN) 1D sous PyTorch, quantifiés et exportés vers STM32 avec Aidge
 
-### Post-doc, vision par ordinateur <span class="when">2021–2023</span>
+### Post-doc, vision par ordinateur <span class="when">2021–2024</span>
 
 **[Université de La Rochelle, L3i](https://www.univ-larochelle.fr/)**, avec Yooz
 
-- Fraude documentaire : CNN siamois, double JPEG
-- Tickets falsifiés (ICDAR 2023), services FastAPI
+- Détection de fraude documentaire : traces de double compression JPEG, CNN siamois
+- Jeu de données de tickets falsifiés (ICDAR 2023)
 
-### Chargé de TD <span class="when">2022–2023</span>
+### Chargé de travaux dirigés <span class="when">2022–2023</span>
 
 **[Université de La Rochelle](https://www.univ-larochelle.fr/)**, Excelia
 
-Web (L1, L2), vision par ordinateur (M2).
+Web (licence 1 et 2), vision par ordinateur (master 2).
 
 ### Ingénieur R&D, en apprentissage <span class="when">2014–2017</span>
 
@@ -56,17 +56,23 @@ Conception de moules de thermoformage.
 
 ## Formation
 
-### Doctorat en maths appliquées <span class="when">2017–2020</span>
+### Doctorat en mathématiques appliquées <span class="when">2017–2020</span>
 
-**[École Centrale de Lille](https://www.centralelille.fr/)**, stéganographie
+**[École Centrale de Lille](https://www.centralelille.fr/)**
 
-### MSc, signal et image <span class="when">2016–2017</span>
+Stéganographie JPEG : modèle du bruit de capteur le long du développement RAW → JPEG (IEEE TIFS).
+
+### Master of Science (MSc), signal et image <span class="when">2016–2017</span>
 
 **[Cranfield University](https://www.cranfield.ac.uk/)**, Royaume-Uni
 
 ### Diplôme d'ingénieur <span class="when">2014–2017</span>
 
 **[ESTIA](https://www.estia.fr/)**, Bidart
+
+## Publications
+
+IEEE TIFS, ICDAR 2023, ICPR 2022. [Liste complète]({{ '/fr/publications/' | relative_url }})
 
 ## Bénévolat
 
@@ -82,28 +88,32 @@ Chasses au trésor à vélo dans La Rochelle, à base d'énigmes.
 ## Compétences
 
 Machine learning
-: Deep learning, détection, segmentation
+: Deep learning, vision par ordinateur, détection, segmentation, anomalies, séries temporelles
 
 IA embarquée
-: CNN 1D quantifiés, STM32, MEMS
+: Quantification, Aidge, STM32, MEMS
 
 Signal et image
-: Forensique d'images, stéganalyse
+: Traitement du signal et de l'image, bruit de capteur, JPEG/DCT, 3D Gaussian Splatting, forensique d'images, stéganalyse
 
 Programmation
-: Python, C/C++, SQL, JavaScript
+: Python, Rust, C/C++, SQL
 
 Bibliothèques
-: PyTorch, OpenCV, scikit-learn, FastAPI
+: PyTorch, Aidge, OpenCV, scikit-learn
 
 Outils
-: Git, Docker, CI/CD
+: Git, Docker, intégration continue (CI/CD)
 
 Langues
 : Français (natif), anglais (courant)
 {: .cv-skills}
 
 ## Projets
+
+### GS <span class="when">2026–</span>
+
+3D Gaussian Splatting de lieux, avec WebXR/ARCore, COLMAP, WebGPU. Rust, WebAssembly.
 
 ### diapason <span class="when">2026–</span>
 
